@@ -9,471 +9,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #10070c;
-  --wine: #6d1837;
-  --red: #d74769;
-  --gold: #d8b77a;
-  --cream: #f6e9df;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--cream);
-  font-family: 'Montserrat', sans-serif;
-  overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: .22;
-  background-image:
-    radial-gradient(#ffffff 0.7px, transparent 0.7px);
-  background-size: 65px 65px;
-}
-
-button { font-family: inherit; }
-
-#intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 25px;
-  background:
-    radial-gradient(ellipse at center, #421326 0%, #180912 48%, #080508 100%);
-  transition: opacity 1.2s ease, visibility 1.2s;
-}
-
-#intro.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.intro-content {
-  max-width: 650px;
-  animation: appear 2s ease;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 6px;
-  text-transform: uppercase;
-  margin-bottom: 30px;
-}
-
-.intro-heart {
-  color: #f16b86;
-  font-size: 48px;
-  display: block;
-  margin-bottom: 20px;
-  animation: heartbeat 1.8s infinite;
-  text-shadow: 0 0 35px #ff416c;
-}
-
-h1, h2, .serif {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-}
-
-#intro h1 {
-  font-size: clamp(55px, 11vw, 100px);
-  line-height: .95;
-  margin-bottom: 25px;
-}
-
-#intro h1 span {
-  color: #e78ba0;
-  font-style: italic;
-}
-
-.intro-description {
-  color: #d5b9c1;
-  font-size: 12px;
-  letter-spacing: 2px;
-  line-height: 2;
-  margin-bottom: 40px;
-}
-
-.main-button {
-  padding: 17px 35px;
-  border: 1px solid rgba(235, 171, 185, .6);
-  border-radius: 40px;
-  background: linear-gradient(120deg, #6c1939, #a02c52);
-  color: white;
-  font-size: 10px;
-  letter-spacing: 3px;
-  cursor: pointer;
-  transition: .4s;
-  box-shadow: 0 0 35px #a02c5244;
-}
-
-.main-button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 45px #e64c784d;
-}
-
-#main {
-  opacity: 0;
-  transition: opacity 1.8s;
-}
-
-#main.visible { opacity: 1; }
-
-section {
-  position: relative;
-  z-index: 2;
-  padding: 110px 22px;
-  text-align: center;
-}
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at 50% 45%, #49172d 0%, #1a0a14 48%, #10070c 85%);
-  overflow: hidden;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  background: #c42f5a;
-  filter: blur(150px);
-  opacity: .18;
-  border-radius: 50%;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 3;
-}
-
-.hero .eyebrow { margin-bottom: 22px; }
-
-.hero h1 {
-  font-size: clamp(65px, 13vw, 125px);
-  line-height: .95;
-  text-shadow: 0 0 50px #e34c7544;
-}
-
-.hero h1 span {
-  display: block;
-  color: #e88ba3;
-  font-style: italic;
-}
-
-.hero-subtitle {
-  margin-top: 30px;
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #d8b8c3;
-}
-
-.scroll {
-  position: absolute;
-  bottom: 35px;
-  font-size: 9px;
-  letter-spacing: 4px;
-  color: #d6aab8;
-  animation: float 2s infinite;
-}
-
-.section-label {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-bottom: 20px;
-}
-
-.section-title {
-  font-size: clamp(42px, 7vw, 68px);
-  margin-bottom: 25px;
-}
-
-.section-title span {
-  color: #e78ba0;
-  font-style: italic;
-}
-
-.divider {
-  width: 65px;
-  height: 1px;
-  background: var(--gold);
-  margin: 30px auto;
-}
-
-.letter {
-  max-width: 750px;
-  margin: 0 auto;
-  padding: 45px 30px;
-  border: 1px solid #a85c7040;
-  background: linear-gradient(145deg, #29111d, #170b12);
-  border-radius: 4px;
-  box-shadow: 0 20px 80px #0005;
-}
-
-.letter p {
-  color: #e2cbd2;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(19px, 3vw, 24px);
-  line-height: 1.9;
-  margin: 15px 0;
-}
-
-.signature {
-  color: #e78ba0 !important;
-  font-style: italic;
-  font-size: 30px !important;
-  margin-top: 35px !important;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  max-width: 850px;
-  margin: 55px auto 0;
-}
-
-.photo {
-  position: relative;
-  padding: 10px 10px 35px;
-  background: #f1e5d9;
-  transform: rotate(-2deg);
-  transition: .5s;
-  box-shadow: 0 15px 35px #0007;
-}
-
-.photo:nth-child(even) { transform: rotate(2deg); }
-
-.photo:hover {
-  transform: rotate(0) scale(1.04);
-  z-index: 3;
-}
-
-.photo img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  display: block;
-  background: #42202e;
-}
-
-.photo span {
-  position: absolute;
-  bottom: 10px;
-  left: 0;
-  right: 0;
-  color: #542c3a;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-}
-
-.music-section {
-  background: linear-gradient(180deg, #10070c, #25101c, #10070c);
-}
-
-.music-card {
-  max-width: 450px;
-  margin: 40px auto 0;
-  padding: 30px;
-  border: 1px solid #d8b77a44;
-  background: #ffffff08;
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-}
-
-.vinyl {
-  width: 145px;
-  height: 145px;
-  border-radius: 50%;
-  margin: 0 auto 25px;
-  background:
-    repeating-radial-gradient(circle, #21131a 0 3px, #35212b 4px 5px);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 40px #c43e6540;
-}
-
-.vinyl span {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #ba4769;
-  display: grid;
-  place-items: center;
-  font-size: 17px;
-}
-
-.vinyl.playing { animation: spin 5s linear infinite; }
-
-.music-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
-}
-
-.music-subtitle {
-  color: #b995a2;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin: 10px 0 22px;
-}
-
-.music-button {
-  border: 1px solid #bd7188;
-  color: white;
-  background: transparent;
-  border-radius: 30px;
-  padding: 12px 25px;
-  cursor: pointer;
-}
-
-.surprise {
-  min-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: radial-gradient(ellipse, #51172e, #10070c 70%);
-}
-
-.surprise-heart {
-  font-size: 75px;
-  color: #ef7290;
-  text-shadow: 0 0 45px #f23e76;
-  animation: heartbeat 1.5s infinite;
-  margin: 25px;
-}
-
-#secret {
-  max-width: 650px;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: max-height 2s ease, opacity 2s ease;
-}
-
-#secret.revealed {
-  max-height: 600px;
-  opacity: 1;
-}
-
-#secret p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(23px, 4vw, 34px);
-  color: #f4dce3;
-  line-height: 1.6;
-  margin: 25px 0;
-}
-
-footer {
-  padding: 35px 20px;
-  text-align: center;
-  color: #a77b8b;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-#music-toggle {
-  position: fixed;
-  z-index: 50;
-  bottom: 22px;
-  right: 20px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid #c67c94;
-  background: #30101f;
-  color: white;
-  cursor: pointer;
-  display: none;
-}
-
-.particle {
-  position: fixed;
-  z-index: 0;
-  pointer-events: none;
-  color: #e87592;
-  animation: rise linear forwards;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 1.2s, transform 1.2s;
-}
-
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.18); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.12); }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes rise {
-  from {
-    transform: translateY(0) rotate(0);
-    opacity: 0;
-  }
-  15% { opacity: .8; }
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@media(max-width: 550px) {
-  section { padding: 85px 20px; }
-  .gallery { gap: 13px; }
-  .photo { padding: 7px 7px 27px; }
-  .photo span { font-size: 14px; }
-  .letter { padding: 30px 20px; }
-}
-</style>
+<link rel="stylesheet" href="assets/css/style..css">
 </head>
 
 <body>
@@ -484,15 +20,16 @@ footer {
 
 <div id="intro">
   <div class="intro-content">
-    <p class="eyebrow">UNA PEQUEÑA SORPRESA PARA TI</p>
+    <p class="eyebrow">LINDA, ES ALGO QUE SE QUISE HACER</p>
     <span class="intro-heart"></span>
-    <h1>Hola,<br><span></span></h1>
+    <h1>Hola mi Pulga<br></h1>
     <p class="intro-description">
-      He preparado algo que nace<br>
-      de lo más bonito que hay en mí.
+      He "preparado" algo que (pone medio nervioso jajaj), pero sabes que lo hago por que es algo que tal vez soy algo bueno en esto <br>
+      En si es algo que me nace desde lo más bonito que hay en mí para ti. <br>
+	  <small>~de tu novio amaru <small class="mega-small"></small></small>
     </p>
     <button class="main-button" onclick="openGift()">
-      DESCUBRIR MI REGALO ♥
+      ENTRA A MI "REGALO" 
     </button>
   </div>
 </div>
@@ -501,21 +38,22 @@ footer {
 
   <section class="hero">
     <div class="hero-content">
-      <p class="eyebrow">PARA ALGUIEN MUY ESPECIAL</p>
-      <h1>Mi lugar<br><span>favorito</span></h1>
-      <p class="hero-subtitle">SIEMPRE SERÁ DONDE ESTÉS TÚ</p>
+      <p class="eyebrow">PARA MI LUGAR SEGURO</p>
+      <h1>Amorcito<br><span>Te Amo</span></h1>
+      <p class="hero-subtitle">MI LUGAR FAVORITO SIEMPRE SERÁ DONDE ESTÉS TÚ</p>
+	  <small class="small-4">suspenso amor</small>
     </div>
-    <div class="scroll">DESLIZA PARA DESCUBRIR ↓</div>
+    <div class="scroll">DESLIZA NENA ↓</div>
   </section>
 
   <section>
     <div class="reveal">
-      <p class="section-label">UNAS PALABRAS PARA TI</p>
-      <h2 class="section-title">Querida <span>Arazely...</span></h2>
+      <p class="section-label">SOLO QUIERO ESTAR CON MI LUZ DEL FINAL DEL DIA</p>
+      <h2 class="section-title">Querida <span>Arita...</span></h2>
       <div class="divider"></div>
 
       <div class="letter">
-        <p>Mi niña bonita,</p>
+        <p>Mi niña, mi loquitaaaa</p>
 
         <p>
           No sé si existan las palabras perfectas para
@@ -682,26 +220,34 @@ function toggleMusic() {
 }
 
 function createParticle() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const particle = document.createElement("div");
   particle.className = "particle";
-  particle.textContent = Math.random() > .4 ? "♥" : "✦";
+  const symbols = ["✦", "✧", "♥"];
+  const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+  particle.textContent = symbol;
+  particle.style.color = symbol === "♥" ? "#f49ab0" : "#b9e8f4";
 
   particle.style.left = Math.random() * 100 + "vw";
   particle.style.bottom = "-20px";
-  particle.style.fontSize = (10 + Math.random() * 16) + "px";
-  particle.style.animationDuration = (7 + Math.random() * 8) + "s";
-  particle.style.opacity = Math.random() * .6 + .2;
+  particle.style.fontSize = (9 + Math.random() * 15) + "px";
+  particle.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
+  particle.style.animationDuration = (9 + Math.random() * 8) + "s";
+  particle.style.opacity = Math.random() * .5 + .3;
 
   document.body.appendChild(particle);
 
-  setTimeout(() => particle.remove(), 16000);
+  setTimeout(() => particle.remove(), 18000);
 }
 
 function revealSecret() {
   document.getElementById("secret").classList.add("revealed");
 
-  for (let i = 0; i < 30; i++) {
-    setTimeout(createParticle, i * 100);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 24; i++) {
+      setTimeout(createParticle, i * 100);
+    }
   }
 
   document.getElementById("secret").scrollIntoView({
@@ -709,6 +255,22 @@ function revealSecret() {
     block: "center"
   });
 }
+
+function showPhotoFallback(image) {
+  const photo = image.closest(".photo");
+  if (!photo) return;
+
+  photo.classList.add("photo-missing");
+  image.remove();
+}
+
+document.querySelectorAll(".photo img").forEach(image => {
+  if (image.complete && image.naturalWidth === 0) {
+    showPhotoFallback(image);
+  } else {
+    image.addEventListener("error", () => showPhotoFallback(image), { once: true });
+  }
+});
 
 // Animaciones al aparecer las secciones.
 const observer = new IntersectionObserver(entries => {
