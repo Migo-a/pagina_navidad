@@ -89,6 +89,93 @@ button { font-family: inherit; }
   visibility: hidden;
   pointer-events: none;
 }
+
+#login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 42%, #39728b88 0%, transparent 48%),
+    radial-gradient(ellipse at center, #211932 0%, #100d1c 55%, #080912 100%);
+}
+
+#login-screen[hidden] {
+  display: none;
+}
+
+.login-card {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 430px);
+  padding: 38px 30px;
+  border: 1px solid #6caebd66;
+  border-radius: 14px;
+  background: #101523eF;
+  box-shadow: 0 20px 70px #0008;
+  text-align: center;
+}
+
+.login-card .eyebrow {
+  margin-bottom: 0;
+}
+
+.login-card h1 {
+  font-size: clamp(42px, 9vw, 64px);
+  line-height: 1;
+}
+
+.login-card h1 span {
+  color: #e88ba3;
+  font-style: italic;
+}
+
+.login-description {
+  color: #d5b9c1c4;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #6caebd88;
+  border-radius: 30px;
+  outline: none;
+  background: #090b18;
+  color: var(--cream);
+  font: inherit;
+}
+
+.login-card input:focus {
+  border-color: #e88ba3;
+  box-shadow: 0 0 0 3px #e88ba333;
+}
+
+.login-card .main-button {
+  justify-self: center;
+}
+
+.login-message {
+  min-height: 1.5em;
+  color: #f49ab0;
+  font-size: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .mega-small{
   font-size: 3px;
 }

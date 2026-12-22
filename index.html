@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10070c">
-<title></title>
+<title>Feliz Navidad</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -18,6 +18,26 @@
 <audio id="song" loop preload="none">
   <source src="assets/musica/home_flowers.wav" type="audio/mpeg">
 </audio>
+
+<div id="login-screen">
+  <form class="login-card" id="login-form">
+    <p class="eyebrow">tu regalo</p>
+    <h1>Esta en la <span>caja</span></h1>
+    <label class="sr-only" for="login-password">Contraseña</label>
+    <input
+      id="login-password"
+      type="password"
+      placeholder="Contraseña"
+      autocomplete="current-password"
+      aria-describedby="login-message"
+      required>
+    <button class="main-button" type="submit">DESBLOQUEAR</button>
+    <p class="login-message" id="login-message" aria-live="polite"></p>
+
+    <small style="font-size: 10px; color: #ffffff60;">agrega al final: o?</small>
+
+  </form>
+</div>
 
 <div id="intro">
   <div class="intro-content">
@@ -329,6 +349,37 @@
 const audio = document.getElementById("song");
 const vinyl = document.getElementById("vinyl");
 const musicButton = document.querySelector(".music-button");
+
+const passwordHash = "8daae77a0174388640e3d86a38af03e668324daaaa84b32333e574b73c3482bb";
+const loginForm = document.getElementById("login-form");
+const loginPassword = document.getElementById("login-password");
+const loginMessage = document.getElementById("login-message");
+
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  loginMessage.textContent = "";
+
+  try {
+    const passwordBytes = new TextEncoder().encode(loginPassword.value);
+    const digest = await crypto.subtle.digest("SHA-256", passwordBytes);
+    const enteredHash = Array.from(new Uint8Array(digest), byte =>
+      byte.toString(16).padStart(2, "0")
+    ).join("");
+
+    if (enteredHash !== passwordHash) {
+      loginMessage.textContent = "Escribe la contraseña que encuentres en la caja estan en la cantidad de meses que estamos";
+      loginPassword.select();
+      return;
+    }
+
+    document.getElementById("login-screen").hidden = true;
+    loginPassword.value = "";
+    document.querySelector("#intro button").focus();
+  } catch (error) {
+    console.error("No se pudo validar la contraseña.", error);
+    loginMessage.textContent = "No se pudo validar la contraseña en este navegador.";
+  }
+});
 
 const gallery = document.getElementById("lightgallery");
 lightGallery(document.getElementById("lightgallery"), {
